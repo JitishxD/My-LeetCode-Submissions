@@ -1,54 +1,30 @@
-#include <string>
-#include <unordered_set>
-
-using namespace std;
-
 class Solution {
 public:
     int flipLights(int n, int presses) {
-        // Initial state: all n bulbs are ON ('1')
-        string start(n, '1');
-        unordered_set<string> currentStates = {start};
+        // as because the starting 3 blub only can change the configuration
+        // other 3..6 blub can be derived
+        // and after 6 blub the pattern repeat
+        // hence the max answer can be 2*2*2 = 8 for which presses >= 3;
+        n = min(n, 3);
 
-        for (int p = 0; p < presses; ++p) {
-            unordered_set<string> nextStates;
+        if(presses == 0) return 1;
 
-            for (const string& state : currentStates) {
-                // Button 1: Flip all bulbs
-                string b1 = state;
-                for (int i = 0; i < n; ++i) {
-                    b1[i] = (b1[i] == '1') ? '0' : '1';
-                }
-                nextStates.insert(b1);
-
-                // Button 2: Flip even-numbered bulbs
-                // (1-indexed: 2, 4, 6... -> 0-indexed: 1, 3, 5...)
-                string b2 = state;
-                for (int i = 1; i < n; i += 2) {
-                    b2[i] = (b2[i] == '1') ? '0' : '1';
-                }
-                nextStates.insert(b2);
-
-                // Button 3: Flip odd-numbered bulbs
-                // (1-indexed: 1, 3, 5... -> 0-indexed: 0, 2, 4...)
-                string b3 = state;
-                for (int i = 0; i < n; i += 2) {
-                    b3[i] = (b3[i] == '1') ? '0' : '1';
-                }
-                nextStates.insert(b3);
-
-                // Button 4: Flip bulbs with label 3k + 1 
-                // (1-indexed: 1, 4, 7... -> 0-indexed: 0, 3, 6...)
-                string b4 = state;
-                for (int i = 0; i < n; i += 3) {
-                    b4[i] = (b4[i] == '1') ? '0' : '1';
-                }
-                nextStates.insert(b4);
-            }
-
-            currentStates = move(nextStates);
+        if(presses == 1) {
+            if(n==1) return 2;
+            if(n==2) return 3;
+            if(n==3) return 4;
         }
 
-        return currentStates.size();
+        if(presses == 2) {
+            if(n==1) return 2;
+            if(n==2) return 4;
+            if(n==3) return 7;
+        }
+
+        // presses>=3
+        int arr[] = {2, 4, 8};
+        return arr[n-1];
+
+
     }
 };
